@@ -126,9 +126,13 @@
     <Compile Include="App.xaml.cs">
       <DependentUpon>App.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Model\Ticket.cs" />
     <Compile Include="Model\TrainPassInfo.cs" />
     <Compile Include="Pages\AboutPage.xaml.cs">
       <DependentUpon>AboutPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\LoginPage.xaml.cs">
+      <DependentUpon>LoginPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="Pages\MainPage.xaml.cs">
       <DependentUpon>MainPage.xaml</DependentUpon>
@@ -147,6 +151,9 @@
     </Compile>
     <Compile Include="Model\StationInfo.cs" />
     <Compile Include="Util\Converters.cs" />
+    <Compile Include="Util\HttpUtils.cs" />
+    <Compile Include="Util\OrderUtils.cs" />
+    <Compile Include="Util\SM4Util.cs" />
     <Compile Include="Util\StationQueryInfo.cs" />
     <Compile Include="Util\StationUtils.cs" />
     <Compile Include="Model\TrainInfo.cs" />
@@ -227,6 +234,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Pages\LoginPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Pages\MainPage.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -257,7 +268,7 @@
       <Version>6.2.8</Version>
     </PackageReference>
     <PackageReference Include="Newtonsoft.Json">
-      <Version>13.0.3</Version>
+      <Version>13.0.4</Version>
     </PackageReference>
   </ItemGroup>
   <ItemGroup>

@@ -33,6 +33,10 @@
                         <SymbolIcon Symbol="Clock" Height="20" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,0" />
                         <TextBlock Text="开售时间" Margin="24,0,0,0" VerticalAlignment="Center"/>
                     </StackPanel>
+                    <StackPanel x:Name="person" Orientation="Horizontal" Grid.Row="3" Margin="0,15,0,15"  Height="20" VerticalAlignment="Center">
+                        <SymbolIcon Symbol="Contact"  Height="20" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,0" />
+                        <TextBlock Text="个人中心" Margin="24,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
                     <StackPanel x:Name="about" Orientation="Horizontal" Grid.Row="3" Margin="0,15,0,15"  Height="20" VerticalAlignment="Center">
                         <SymbolIcon Symbol="Help"  Height="20" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,0" />
                         <TextBlock Text="关于" Margin="24,0,0,0" VerticalAlignment="Center"/>

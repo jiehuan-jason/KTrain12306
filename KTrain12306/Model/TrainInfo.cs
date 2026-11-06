@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Serialization;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -234,9 +235,7 @@ namespace KTrain12306
                     this.wz_price = price;
                     this.wz_num = count;
                     break;
-                // 如果还有其他类型代码，可以在这里继续添加 case
                 default:
-                    // 如果遇到未知的类型代码，可以打印警告或记录日志
                     Console.WriteLine($"警告：遇到未知的座位类型代码 '{type}'。价格: {price}, 数量: {count}");
                     break;
             }
@@ -265,5 +264,15 @@ namespace KTrain12306
             else
                 add_day_display = "+" + DayDifference;
         }
+    }
+
+    [JsonObject(NamingStrategyType = typeof(SnakeCaseNamingStrategy))]
+    public class TrainDTO
+    {
+        public string TrainNo { get; set; }
+        public string TrainCode { get; set; }
+        public string StartStationTelecode { get; set; }
+        public string EndStationTelecode { get; set; }
+        public string StartDateStr { get; set; }
     }
 }

@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Serialization;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -32,5 +34,22 @@ namespace KTrain12306.Model
         public string running_time { get; set; }
         public string station_train_code { get; set; }
         public string arrive_day_diff { get; set; }
+    }
+
+    [JsonObject(NamingStrategyType = typeof(SnakeCaseNamingStrategy))]
+    public class StationTrainDTO
+    {
+        public TrainDTO TrainDTO { get; set; }
+        public string StationTrainCode { get; set; }
+        public string FromStationTelecode { get; set; }
+        public string FromStationName { get; set; }
+        public string StartTime { get; set; }
+        public string ToStationTelecode { get; set; }
+        public string ToStationName { get; set; }
+        public string ArriveTime { get; set; }
+        public string Distance { get; set; }
+        public string StartTimeLocal { get; set; }
+        public string ArriveTimeLocal { get; set; }
+        public string ArriveDateLocal { get; set; }
     }
 }

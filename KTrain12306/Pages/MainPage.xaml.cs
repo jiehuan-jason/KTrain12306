@@ -1,4 +1,5 @@
 ﻿using KTrain12306.Pages;
+using KTrain12306.Util;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
@@ -90,6 +91,9 @@ namespace KTrain12306
                     break;
                 case "time":
                     Frame.Navigate(typeof(SaleTimeQueryPage));
+                    break;
+                case "person":
+                    Frame.Navigate(typeof(LoginPage));
                     break;
                 case "about":
                     Frame.Navigate(typeof(AboutPage));

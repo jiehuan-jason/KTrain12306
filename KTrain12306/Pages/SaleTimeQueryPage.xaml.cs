@@ -56,6 +56,9 @@ namespace KTrain12306.Pages
                     break;
                 case "time":
                     break;
+                case "person":
+                    Frame.Navigate(typeof(LoginPage));
+                    break;
                 case "about":
                     Frame.Navigate(typeof(AboutPage));
                     break;
