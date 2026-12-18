@@ -28,7 +28,7 @@ namespace KTrain12306.Util
                 ["come_from_flag"] = "my_order",
                 ["pageIndex"] = pageIndex.ToString(),
                 ["pageSize"] = "8",
-                ["query_where"] = "G",
+                ["query_where"] = "G", //G ：待出行 H:历史
                 ["queryStartDate"] = beginDate.ToString("yyyy-MM-dd"),
                 ["queryEndDate"] = DateTime.Today.ToString("yyyy-MM-dd"),
                 ["queryType"] = "1",

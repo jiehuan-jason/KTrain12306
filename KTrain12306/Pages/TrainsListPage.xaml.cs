@@ -64,6 +64,7 @@ namespace KTrain12306
         {
             var items = value as List<SeatData>;
             if (items == null) return string.Empty;
+            
 
             if (int.TryParse(parameter.ToString(), out int index) && index >= 0 && index < items.Count)
             {

@@ -88,7 +88,9 @@
             <ListView.ItemContainerStyle>
                 <Style TargetType="ListViewItem">
                     <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Setter Property="VerticalContentAlignment" Value="Top"/>
                     <Setter Property="Width" Value="310"/>
+                    <Setter Property="Height" Value="130"/>
                     <Setter Property="Margin" Value="0,0,0,0"/>
                 </Style>
             </ListView.ItemContainerStyle>
@@ -99,7 +101,7 @@
         </ListView.ItemsPanel>
             <ListView.ItemTemplate>
                 <DataTemplate x:DataType="local:TrainInfo">
-                    <Grid>
+                    <Grid Margin="5,5,5,5" HorizontalAlignment="Stretch" VerticalAlignment="Top">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <!-- 动态伸缩 -->
@@ -148,6 +150,8 @@
                             <TextBlock Text="{x:Bind SeatDatas, Converter={StaticResource ListTicketsItemConverter}, ConverterParameter=1}" FontSize="12" />
                         </StackPanel>
 
+                        <!-- <TextBlock Grid.Column="1" HorizontalAlignment="Center" Grid.Row="2" Visibility="{x:Bind tips, Converter={StaticResource RemarkConverter}, ConverterParameter=1}" Text="{x:Bind tips}" FontSize="12" TextWrapping="Wrap" />
+                    -->
                         <StackPanel Grid.Column="2" HorizontalAlignment="Center" Grid.Row="2" Orientation="Horizontal"
             Visibility="{x:Bind SeatDatas, Converter={StaticResource ListIndexExistsConverter}, ConverterParameter=2}">
                             <TextBlock Text="{x:Bind SeatDatas, Converter={StaticResource ListNameItemConverter}, ConverterParameter=2}" FontSize="12" />
@@ -185,13 +189,11 @@
                             <TextBlock Text="{x:Bind SeatDatas, Converter={StaticResource ListTicketsItemConverter}, ConverterParameter=6}" FontSize="12" />
                         </StackPanel>
 
-                        <StackPanel Grid.Column="1" HorizontalAlignment="Center" Grid.Row="4" Orientation="Horizontal"
-                                    Visibility="{Binding remark, 
-                       Converter={StaticResource RemarkConverter}}">
-                            <TextBlock Text="{Binding remark}" FontSize="12" />
-                        </StackPanel>
+                        <TextBlock Grid.Column="1" HorizontalAlignment="Center" Grid.Row="4"
+                                    Visibility="{Binding tips, 
+                       Converter={StaticResource RemarkConverter}}" Text="{Binding tips}" FontSize="12" TextWrapping="Wrap" TextAlignment="Center" />
 
-                        <StackPanel Grid.Column="2" HorizontalAlignment="Center" Grid.Row="4" Orientation="Horizontal"
+                            <StackPanel Grid.Column="2" HorizontalAlignment="Center" Grid.Row="4" Orientation="Horizontal"
             Visibility="{x:Bind SeatDatas, Converter={StaticResource ListIndexExistsConverter}, ConverterParameter=7}">
                             <TextBlock Text="{x:Bind SeatDatas, Converter={StaticResource ListNameItemConverter}, ConverterParameter=7}" FontSize="12" />
                             <TextBlock Text=":" FontSize="12"/>

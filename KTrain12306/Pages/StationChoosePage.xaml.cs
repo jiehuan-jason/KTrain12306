@@ -7,6 +7,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
 using Windows.UI.Xaml;
@@ -78,9 +79,14 @@ namespace KTrain12306
 
         private async void Submit_Click(object sender, RoutedEventArgs e)
         {
+            await searchStations();
+        }
+
+        private async Task searchStations()
+        {
             LoadingRing.IsActive = true;
             LoadingRing.Visibility = Visibility.Visible;
-            
+
             StationInfos.Clear();
             var all_station_list = await StationUtils.getStationInfoArray();
             string input = search_input.Text.Trim();
@@ -95,7 +101,7 @@ namespace KTrain12306
                                   : station_obj.station_pinyin.Contains(input.ToLower())
                               select station_obj;
             StationInfos = new ObservableCollection<StationInfo>();
-            foreach(var station_info in search_list)
+            foreach (var station_info in search_list)
             {
                 StationInfos.Add(station_info);
             }
@@ -107,6 +113,15 @@ namespace KTrain12306
         private void OnPropertyChanged(string propertyName)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+        private async void Search_input_KeyUp(object sender, KeyRoutedEventArgs e)
+       {
+            if (e.Key == Windows.System.VirtualKey.Enter)
+            {
+                await searchStations();
+                e.Handled = true; // 防止事件继续冒泡（比如发出提示音）
+            }
         }
     }
 }

@@ -45,21 +45,22 @@
             <ListView.ItemContainerStyle>
                 <Style TargetType="ListViewItem">
                     <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Setter Property="Width" Value="320" />
                 </Style>
             </ListView.ItemContainerStyle>
             <ListView.ItemTemplate>
                 <DataTemplate x:DataType="local1:TrainStation">
-                    <Grid HorizontalAlignment="Center">
+                    <Grid HorizontalAlignment="Stretch" >
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="60"/>
+                            <ColumnDefinition Width="60"/>
+                            <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" Text="{Binding station_name}" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,10,0"/>
+                        <TextBlock Grid.Column="0" Text="{Binding station_name}" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,10,0"/>
                         <TextBlock Grid.Column="1" Text="{Binding arrive_time}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10,0,10,0"/>
                         <TextBlock Grid.Column="2" Text="{Binding start_time}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10,0,10,0"/>
-                        <TextBlock Grid.Column="3" Text="{Binding arrive_day_str}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="10,0,10,0"/>
+                        <TextBlock Grid.Column="3" Text="{Binding arrive_day_str}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="10,0,0,0"/>
                     </Grid>
                 </DataTemplate>
             </ListView.ItemTemplate>
